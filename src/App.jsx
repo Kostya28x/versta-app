@@ -916,17 +916,18 @@ map.resize();
     }
   }, [forumOpen])
 
-  async function handleCreateThread(e) {
-    e.preventDefault()
-    if (!newThreadTitle.trim()) return
+ async function handleCreateThread(e) {
+  e.preventDefault()
+  if (!newThreadTitle.trim()) return
 
-    const res = await fetch('https://versta-api.de2.netrun.io/api/v1/forum/threads', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      credentials: 'include',
-      body: JSON.stringify({ title: newThreadTitle })
-    })
-    
+  const res = await fetch('https://versta-api.de2.netrun.io/api/v1/forum/threads', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    credentials: 'include', // <--- ВОТ ЭТА СТРОЧКА
+    body: JSON.stringify({ title: newThreadTitle })
+  })
+  
+  
     if (res.ok) {
       setNewThreadTitle('')
       // Обновляем список тем
@@ -948,16 +949,19 @@ map.resize();
     if (data.posts) setCurrentThreadPosts(data.posts)
   }
 
-  async function handleCreatePost(e) {
-    e.preventDefault()
-    if (!newPostText.trim()) return
+ async function handleCreatePost(e) {
+  e.preventDefault()
+  if (!newPostText.trim()) return
 
-    const res = await fetch(`https://versta-api.de2.netrun.io/api/v1/forum/threads/${currentThreadId}/posts`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      credentials: 'include',
-      body: JSON.stringify({ text: newPostText })
-    })
+  const res = await fetch(`https://versta-api.de2.netrun.io/api/v1/forum/threads/${currentThreadId}/posts`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    credentials: 'include', // <--- ВОТ ЭТА СТРОЧКА
+    body: JSON.stringify({ text: newPostText })
+  })
+  
+ 
+
 
     if (res.ok) {
       setNewPostText('')
