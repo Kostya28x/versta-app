@@ -538,7 +538,7 @@ export default function App() {
     if (mapRef.current || !mapContainer.current) return
     const map = new maplibregl.Map({
       container: mapContainer.current,
-      style: 'https://basemaps.cartocdn.com/gl/bright-gl-style/style.json',
+      style: 'https://tiles.stadiamaps.com/styles/osm_bright.json',
       center: [90, 55],
       zoom: 3.1,
       attributionControl: true,
