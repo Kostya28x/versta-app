@@ -1118,8 +1118,8 @@ map.resize();
               </div>
             )}
 
-            {/* Список тем */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                    {/* Список тем */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               {threads.length === 0 ? (
                 <div style={{ textAlign: 'center', color: '#a1b09a', padding: '40px' }}>
                   <p>Пока нет ни одной темы. Будьте первым!</p>
@@ -1130,18 +1130,25 @@ map.resize();
                     key={thread.id} 
                     onClick={() => openThread(thread.id)} 
                     style={{ 
-                      background: '#1a241e', border: '1px solid #2a3a30', borderRadius: '12px', 
-                      padding: '16px', cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center' 
+                      background: '#1a241e', border: '1px solid #2a3a30', borderRadius: '8px', 
+                      padding: '16px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '16px',
+                      transition: 'background 0.2s'
                     }}
+                    onMouseEnter={(e) => e.currentTarget.style.background = '#263b2e'}
+                    onMouseLeave={(e) => e.currentTarget.style.background = '#1a241e'}
                   >
-                    <div>
-                      <h3 style={{ color: '#fff', margin: '0 0 6px 0', fontSize: '18px' }}>{thread.title}</h3>
-                      <span style={{ color: '#8a9c90', fontSize: '13px' }}>
+                    <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'rgba(74, 222, 128, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#4ade80', fontSize: '20px', flexShrink: 0 }}>
+                      💬
+                    </div>
+                    <div style={{ flex: 1 }}>
+                      <h3 style={{ color: '#fff', margin: '0 0 4px 0', fontSize: '16px', fontWeight: '600' }}>{thread.title}</h3>
+                      <span style={{ color: '#8a9c90', fontSize: '12px' }}>
                         Автор: {thread.user_name} · {new Date(thread.created_at).toLocaleDateString('ru-RU')}
                       </span>
                     </div>
-                    <div style={{ color: '#4ade80', fontWeight: 'bold', fontSize: '14px' }}>
-                      {thread.posts_count} ответов
+                    <div style={{ textAlign: 'center', flexShrink: 0 }}>
+                      <div style={{ color: '#fff', fontSize: '16px', fontWeight: 'bold' }}>{thread.posts_count}</div>
+                      <div style={{ color: '#7a8d7e', fontSize: '10px', textTransform: 'uppercase' }}>Ответов</div>
                     </div>
                   </div>
                 ))
@@ -1150,13 +1157,24 @@ map.resize();
           </section>
         </main>
       )}
-
-            {/* ОКНО ВНУТРИ ТЕМЫ ФОРУМА */}
+      {/* ОКНО ВНУТРИ ТЕМЫ ФОРУМА */}
       {forumThreadOpen && (
-        <div className="route-details-overlay" onClick={() => setForumThreadOpen(false)} style={{ zIndex: 10000 }}>
+        <div 
+          className="route-details-overlay" 
+          onClick={() => setForumThreadOpen(false)} 
+          style={{ 
+            position: 'fixed', 
+            top: 0, left: 0, right: 0, bottom: 0, 
+            zIndex: 9999999, // <--- МАКСИМАЛЬНЫЙ Z-INDEX, ЧТОБЫ БЫТЬ ПОВЕРХ ВСЕГО
+            display: 'flex', 
+            alignItems: 'center', 
+            justifyContent: 'center', 
+            backgroundColor: 'rgba(10, 15, 12, 0.9)' 
+          }}
+        >
           <div 
             className="route-details-clean" 
-            style={{ maxWidth: '800px', width: '90%', padding: '30px', display: 'flex', flexDirection: 'column', maxHeight: '90vh' }} 
+            style={{ maxWidth: '800px', width: '90%', padding: '30px', display: 'flex', flexDirection: 'column', maxHeight: '90vh', background: '#142119', border: '1px solid #2a3a30', borderRadius: '24px' }} 
             onClick={e => e.stopPropagation()}
           >
             <button className="route-close-clean" onClick={() => setForumThreadOpen(false)}>✕</button>
@@ -1200,7 +1218,6 @@ map.resize();
           </div>
         </div>
       )}
-
 
       <main className="versta-app dark-theme" style={{ display: 'flex' }}>
         <header className="topbar">
