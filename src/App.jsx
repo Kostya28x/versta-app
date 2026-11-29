@@ -418,9 +418,9 @@ const topPlaces = [
 const survivalGuides = [
   { id: 1, title: 'Встреча с медведем', category: 'Животные', image: 'https://images.unsplash.com/photo-1530595467537-0b5996c41f2d?w=600&q=80', description: 'Что делать, чтобы избежать встречи, и как действовать, если вы столкнулись с хищником.', video: '6dd0db543495937e19b7b776559cb41b' },
   { id: 2, title: 'Кровотечение', category: 'Медицина', image: 'https://images.unsplash.com/photo-1603398938378-e54eab446dde?w=600&q=80', description: 'Как наложить жгут и остановить кровь до приезда скорой помощи.', video: 'ff85b6d1603ea70e541813a4501af527' },
-  { id: 3, title: 'Как развести огонь', category: 'Костёр', image: 'https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=600&q=80', description: 'Виды костров, способы разжигания без спичек и правила безопасности в лесу.', video: '36c51ba17d23b849160a51daf365bab8' },
-  { id: 4, title: 'Переохлаждение', category: 'Медицина', image: 'https://images.unsplash.com/photo-1478827387698-1527781a4887?w=600&q=80', description: 'Как согреться, если промок и замерз, и что нельзя делать при обморожении.', video: 'c96d3f570ab0e084730f16ef1bb3c44b' },
-  { id: 5, title: 'Сооружение укрытия', category: 'Лагерь', image: 'https://images.unsplash.com/photo-1504280387966-2b1e5a2a0a5b?w=600&q=80', description: 'Как построить шалаш или навес из веток, чтобы пережить холодную ночь.', video: '27ab48918e72fc44c6f7efc04a2047a5' },
+  { id: 3, title: 'Как развести огонь', category: 'Костёр', image: 'images/koster.webp', description: 'Виды костров, способы разжигания без спичек и правила безопасности в лесу.', video: '36c51ba17d23b849160a51daf365bab8' },
+  { id: 4, title: 'Переохлаждение', category: 'Медицина', image: 'images/pere.jpg', description: 'Как согреться, если промок и замерз, и что нельзя делать при обморожении.', video: 'c96d3f570ab0e084730f16ef1bb3c44b' },
+  { id: 5, title: 'Сооружение укрытия', category: 'Лагерь', image: 'images/soor.jfif', description: 'Как построить шалаш или навес из веток, чтобы пережить холодную ночь.', video: '27ab48918e72fc44c6f7efc04a2047a5' },
   // Остальные пока без видео (можно добавить позже)
   { id: 6, title: 'Ориентирование на местности', category: 'Навигация', image: 'https://images.unsplash.com/photo-1524661135-423995f22d0b?w=600&q=80', description: 'Как найти стороны света без компаса и ориентироваться по природным признакам.' },
 ]
