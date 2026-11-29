@@ -1118,40 +1118,86 @@ map.resize();
               </div>
             )}
 
-                    {/* Список тем */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                            {/* Список тем */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1px', background: '#2a3a30', borderRadius: '12px', overflow: 'hidden', border: '1px solid #2a3a30' }}>
               {threads.length === 0 ? (
-                <div style={{ textAlign: 'center', color: '#a1b09a', padding: '40px' }}>
+                <div style={{ textAlign: 'center', color: '#a1b09a', padding: '40px', background: '#1a241e' }}>
                   <p>Пока нет ни одной темы. Будьте первым!</p>
                 </div>
               ) : (
-                threads.map(thread => (
-                  <div 
-                    key={thread.id} 
-                    onClick={() => openThread(thread.id)} 
-                    style={{ 
-                      background: '#1a241e', border: '1px solid #2a3a30', borderRadius: '8px', 
-                      padding: '16px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '16px',
-                      transition: 'background 0.2s'
-                    }}
-                    onMouseEnter={(e) => e.currentTarget.style.background = '#263b2e'}
-                    onMouseLeave={(e) => e.currentTarget.style.background = '#1a241e'}
-                  >
-                    <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'rgba(74, 222, 128, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#4ade80', fontSize: '20px', flexShrink: 0 }}>
-                      💬
+                threads.map(thread => {
+                  // Проверяем, новая ли тема (меньше 30 минут)
+                  const isNew = (new Date() - new Date(thread.created_at)) < 30 * 60 * 1000;
+
+                  return (
+                    <div 
+                      key={thread.id} 
+                      style={{ 
+                        background: '#1a241e', padding: '16px', display: 'flex', alignItems: 'center', gap: '16px',
+                        transition: 'background 0.2s'
+                      }}
+                      onMouseEnter={(e) => e.currentTarget.style.background = '#202d25'}
+                      onMouseLeave={(e) => e.currentTarget.style.background = '#1a241e'}
+                    >
+                      {/* 1. Иконка чата */}
+                      <div style={{ 
+                        width: '48px', height: '48px', borderRadius: '50%', 
+                        background: '#263b2e', display: 'flex', alignItems: 'center', justifyContent: 'center', 
+                        color: '#4ade80', fontSize: '24px', flexShrink: 0 
+                      }}>
+                        💬
+                      </div>
+
+                      {/* 2. Заголовок и метка НОВОЕ */}
+                      <div 
+                        style={{ flex: 1, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '10px' }} 
+                        onClick={() => openThread(thread.id)}
+                      >
+                        <h3 style={{ color: '#fff', margin: 0, fontSize: '16px', fontWeight: '600' }}>
+                          {thread.title}
+                        </h3>
+                        {isNew && (
+                          <span style={{ 
+                            background: '#d64c3e', color: '#fff', fontSize: '9px', fontWeight: '900', 
+                            padding: '2px 6px', borderRadius: '4px', letterSpacing: '0.5px' 
+                          }}>
+                            НОВОЕ
+                          </span>
+                        )}
+                      </div>
+
+                      {/* 3. Ответы, Аватар, Ник, Дата */}
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '24px', flexShrink: 0 }}>
+                        <div style={{ textAlign: 'center', minWidth: '60px' }}>
+                          <div style={{ color: '#fff', fontSize: '16px', fontWeight: 'bold' }}>{thread.posts_count}</div>
+                          <div style={{ color: '#7a8d7e', fontSize: '10px', textTransform: 'uppercase' }}>Ответов</div>
+                        </div>
+
+                        <div 
+                          style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer' }}
+                          onClick={(e) => {
+                            e.stopPropagation(); // Чтобы не открылась тема при клике на автора
+                            openUserProfile(thread.user_id, thread.user_name, thread.user_avatar, thread.created_at);
+                          }}
+                        >
+                          <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: '#34d399', color: '#101713', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', overflow: 'hidden' }}>
+                            {thread.user_avatar ? (
+                              <img src={thread.user_avatar} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                            ) : (
+                              thread.user_name.charAt(0).toUpperCase()
+                            )}
+                          </div>
+                          <div style={{ display: 'flex', flexDirection: 'column' }}>
+                            <strong style={{ color: '#e8f0e7', fontSize: '13px' }}>{thread.user_name}</strong>
+                            <span style={{ color: '#7a8d7e', fontSize: '11px' }}>
+                              {new Date(thread.created_at).toLocaleDateString('ru-RU')}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
                     </div>
-                    <div style={{ flex: 1 }}>
-                      <h3 style={{ color: '#fff', margin: '0 0 4px 0', fontSize: '16px', fontWeight: '600' }}>{thread.title}</h3>
-                      <span style={{ color: '#8a9c90', fontSize: '12px' }}>
-                        Автор: {thread.user_name} · {new Date(thread.created_at).toLocaleDateString('ru-RU')}
-                      </span>
-                    </div>
-                    <div style={{ textAlign: 'center', flexShrink: 0 }}>
-                      <div style={{ color: '#fff', fontSize: '16px', fontWeight: 'bold' }}>{thread.posts_count}</div>
-                      <div style={{ color: '#7a8d7e', fontSize: '10px', textTransform: 'uppercase' }}>Ответов</div>
-                    </div>
-                  </div>
-                ))
+                  );
+                })
               )}
             </div>
           </section>
