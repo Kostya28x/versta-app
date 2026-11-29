@@ -910,7 +910,7 @@ map.resize();
     // Загрузка тем при открытии форума
   useEffect(() => {
     if (forumOpen) {
-      fetch('https://versta-api.onrender.com/api/v1/forum/threads', { credentials: 'include' })
+      fetch('https://versta-api.de2.netrun.io/api/v1/forum/threads', { credentials: 'include' })
         .then(res => res.json())
         .then(data => { if (data.threads) setThreads(data.threads) })
     }
@@ -920,7 +920,7 @@ map.resize();
     e.preventDefault()
     if (!newThreadTitle.trim()) return
 
-    const res = await fetch('https://versta-api.onrender.com/api/v1/forum/threads', {
+    const res = await fetch('https://versta-api.de2.netrun.io/api/v1/forum/threads', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
@@ -930,7 +930,7 @@ map.resize();
     if (res.ok) {
       setNewThreadTitle('')
       // Обновляем список тем
-      const updated = await fetch('https://versta-api.onrender.com/api/v1/forum/threads').then(r => r.json())
+      const updated = await fetch('https://versta-api.de2.netrun.io/api/v1/forum/threads').then(r => r.json())
       if (updated.threads) setThreads(updated.threads)
     } else {
       alert('Ошибка при создании темы')
@@ -943,7 +943,7 @@ map.resize();
     setCurrentThreadTitle(thread ? thread.title : '')
     setForumThreadOpen(true)
     
-    const res = await fetch(`https://versta-api.onrender.com/api/v1/forum/threads/${threadId}/posts`)
+    const res = await fetch(`https://versta-api.de2.netrun.io/api/v1/forum/threads/${threadId}/posts`)
     const data = await res.json()
     if (data.posts) setCurrentThreadPosts(data.posts)
   }
@@ -952,7 +952,7 @@ map.resize();
     e.preventDefault()
     if (!newPostText.trim()) return
 
-    const res = await fetch(`https://versta-api.onrender.com/api/v1/forum/threads/${currentThreadId}/posts`, {
+    const res = await fetch(`https://versta-api.de2.netrun.io/api/v1/forum/threads/${currentThreadId}/posts`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
@@ -962,7 +962,7 @@ map.resize();
     if (res.ok) {
       setNewPostText('')
       // Обновляем сообщения
-      const updated = await fetch(`https://versta-api.onrender.com/api/v1/forum/threads/${currentThreadId}/posts`).then(r => r.json())
+      const updated = await fetch(`https://versta-api.de2.netrun.io/api/v1/forum/threads/${currentThreadId}/posts`).then(r => r.json())
       if (updated.posts) setCurrentThreadPosts(updated.posts)
     } else {
       alert('Ошибка при отправке')
