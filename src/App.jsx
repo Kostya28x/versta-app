@@ -1074,7 +1074,7 @@ map.resize();
           
             {/* СТРАНИЦА ФОРУМА */}
       {forumOpen && (
-        <main className="top-page" style={{ paddingTop: '80px' }}> {/* <-- Отступ сверху */}
+        <main className="top-page"> {/* <-- Отступ сверху */}
           <header className="top-page-header">
             <button className="top-back-button" onClick={() => setForumOpen(false)}>← Вернуться к карте</button>
             <div className="top-page-title">
