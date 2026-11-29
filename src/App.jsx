@@ -416,15 +416,25 @@ const topPlaces = [
 
 
 const survivalGuides = [
-  { id: 1, title: 'Встреча с медведем', category: 'Животные', image: 'https://images.unsplash.com/photo-1530595467537-0b5996c41f2d?w=600&q=80', description: 'Что делать, чтобы избежать встречи, и как действовать, если вы столкнулись с хищником.', video: '6dd0db543495937e19b7b776559cb41b' },
-  { id: 2, title: 'Кровотечение', category: 'Медицина', image: 'https://images.unsplash.com/photo-1603398938378-e54eab446dde?w=600&q=80', description: 'Как наложить жгут и остановить кровь до приезда скорой помощи.', video: 'ff85b6d1603ea70e541813a4501af527' },
+  // --- Существующие 6 тем ---
+  { id: 1, title: 'Встреча с медведем', category: 'Животные', image: 'https://wsrv.nl/?url=https://images.unsplash.com/photo-1530595467537-0b5996c41f2d?w=600&q=80', description: 'Что делать, чтобы избежать встречи, и как действовать, если вы столкнулись с хищником.', video: '6dd0db543495937e19b7b776559cb41b' },
+  { id: 2, title: 'Кровотечение', category: 'Медицина', image: 'https://wsrv.nl/?url=https://images.unsplash.com/photo-1603398938378-e54eab446dde?w=600&q=80', description: 'Как наложить жгут и остановить кровь до приезда скорой помощи.', video: 'ff85b6d1603ea70e541813a4501af527' },
   { id: 3, title: 'Как развести огонь', category: 'Костёр', image: 'images/koster.webp', description: 'Виды костров, способы разжигания без спичек и правила безопасности в лесу.', video: '36c51ba17d23b849160a51daf365bab8' },
   { id: 4, title: 'Переохлаждение', category: 'Медицина', image: 'images/pere.jpg', description: 'Как согреться, если промок и замерз, и что нельзя делать при обморожении.', video: 'c96d3f570ab0e084730f16ef1bb3c44b' },
   { id: 5, title: 'Сооружение укрытия', category: 'Лагерь', image: 'images/soor.jfif', description: 'Как построить шалаш или навес из веток, чтобы пережить холодную ночь.', video: '27ab48918e72fc44c6f7efc04a2047a5' },
-  // Остальные пока без видео (можно добавить позже)
-  { id: 6, title: 'Ориентирование на местности', category: 'Навигация', image: 'https://images.unsplash.com/photo-1524661135-423995f22d0b?w=600&q=80', description: 'Как найти стороны света без компаса и ориентироваться по природным признакам.' },
-]
+  { id: 6, title: 'Ориентирование на местности', category: 'Навигация', image: 'https://wsrv.nl/?url=https://images.unsplash.com/photo-1524661135-423995f22d0b?w=600&q=80', description: 'Как найти стороны света без компаса и ориентироваться по природным признакам.' },
 
+  // --- Новые 9 тем (без картинок и видео) ---
+  { id: 7, title: 'Змеиные укусы', category: 'Животные', description: 'Первая помощь при укусе змеи и как отличить ядовитую змею от безопасной.' },
+  { id: 8, title: 'Переломы и вывихи', category: 'Медицина', description: 'Как зафиксировать конечность подручными средствами и не навредить пострадавшему.' },
+  { id: 9, title: 'Поиск и очистка воды', category: 'Вода', description: 'Как найти воду в лесу, можно ли пить из ручья и как очистить её без фильтра.' },
+  { id: 10, title: 'Подача сигнала SOS', category: 'Спасение', description: 'Как привлечь внимание спасателей (костёр, свист, зеркало, знаки).' },
+  { id: 11, title: 'Ожоги и тепловой удар', category: 'Медицина', description: 'Что делать при ожоге от костра и как помочь при тепловом ударе.' },
+  { id: 12, title: 'Действия при лесном пожаре', category: 'Безопасность', description: 'Как выходить из зоны пожара и что делать, если огонь окружил вас.' },
+  { id: 13, title: 'Встреча с волками', category: 'Животные', description: 'Почему нельзя поворачиваться спиной и как отпугнуть стаю.' },
+  { id: 14, title: 'Вязание основных узлов', category: 'Снаряжение', description: 'Базовые узлы (прямой, восьмерка, булинь), которые нужны в походе.' },
+  { id: 15, title: 'Гроза и молния', category: 'Погода', description: 'Где прятаться в лесу и поле, если началась гроза (и где нельзя).' },
+]
 function getDistanceLabel(route, gpsStats) {
   const stats = gpsStats[route.id]
   if (stats && Number.isFinite(stats.distanceKm) && stats.distanceKm > 0) return `${stats.distanceKm} км`
