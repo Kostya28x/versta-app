@@ -1077,13 +1077,13 @@ map.resize();
 
           
             {/* СТРАНИЦА ФОРУМА */}
-      {forumOpen && (
-        <main className="top-page"> {/* <-- Отступ сверху */}
+            {forumOpen && (
+        <main className="top-page">
           <header className="top-page-header">
             <button className="top-back-button" onClick={() => setForumOpen(false)}>← Вернуться к карте</button>
             <div className="top-page-title">
               <span>СООБЩЕСТВО ВЕРСТЫ</span>
-              <h1>Форум</h1>
+              <h1>Клуб путешественников</h1>
               <p>Задай вопрос, поделись опытом или найди попутчика</p>
             </div>
             <div className="top-page-count">
@@ -1093,9 +1093,8 @@ map.resize();
           </header>
 
           <section className="top-page-content">
-            
             {/* Форма создания темы */}
-            {currentUser && (
+            {currentUser ? (
               <div style={{ background: '#1a241e', padding: '20px', borderRadius: '16px', border: '1px solid #2a3a30', marginBottom: '30px' }}>
                 <h3 style={{ color: '#fff', marginTop: 0 }}>Создать новую тему</h3>
                 <form onSubmit={handleCreateThread} style={{ display: 'flex', gap: '10px' }}>
@@ -1111,6 +1110,12 @@ map.resize();
                   </button>
                 </form>
               </div>
+            ) : (
+              <div style={{ background: '#1a241e', padding: '20px', borderRadius: '16px', border: '1px solid #2a3a30', marginBottom: '30px', textAlign: 'center' }}>
+                <p style={{ color: '#a1b09a', margin: 0 }}>
+                  <span style={{ color: '#4ade80', cursor: 'pointer', fontWeight: 'bold' }} onClick={() => setAuthModalOpen(true)}>Войдите</span>, чтобы создавать темы и отвечать.
+                </p>
+              </div>
             )}
 
             {/* Список тем */}
@@ -1122,11 +1127,11 @@ map.resize();
               ) : (
                 threads.map(thread => (
                   <div 
-                    key={thread.id}
-                    onClick={() => openThread(thread.id)}
+                    key={thread.id} 
+                    onClick={() => openThread(thread.id)} 
                     style={{ 
                       background: '#1a241e', border: '1px solid #2a3a30', borderRadius: '12px', 
-                      padding: '16px', cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center'
+                      padding: '16px', cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center' 
                     }}
                   >
                     <div>
