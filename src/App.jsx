@@ -422,17 +422,17 @@ const survivalGuides = [
   { id: 3, title: 'Как развести огонь', category: 'Костёр', image: 'images/koster.webp', description: 'Виды костров, способы разжигания без спичек и правила безопасности в лесу.', video: '36c51ba17d23b849160a51daf365bab8' },
   { id: 4, title: 'Переохлаждение', category: 'Медицина', image: 'images/pere.jpg', description: 'Как согреться, если промок и замерз, и что нельзя делать при обморожении.', video: 'c96d3f570ab0e084730f16ef1bb3c44b' },
   { id: 5, title: 'Сооружение укрытия', category: 'Лагерь', image: 'images/soor.jfif', description: 'Как построить шалаш или навес из веток, чтобы пережить холодную ночь.', video: '27ab48918e72fc44c6f7efc04a2047a5' },
-  { id: 6, title: 'Ориентирование на местности', category: 'Навигация', image: 'https://wsrv.nl/?url=https://images.unsplash.com/photo-1524661135-423995f22d0b?w=600&q=80', description: 'Как найти стороны света без компаса и ориентироваться по природным признакам.' },
+  { id: 6, title: 'Ориентирование на местности', category: 'Навигация', image: 'https://wsrv.nl/?url=https://images.unsplash.com/photo-1524661135-423995f22d0b?w=600&q=80', description: 'Как найти стороны света без компаса и ориентироваться по природным признакам.', video: '61d6103d4d4f76db847d165c99686566' },
 
-  // --- Новые 9 тем (с твоими картинками) ---
-  { id: 7, title: 'Змеиные укусы', category: 'Животные', image: 'images/zmei.jpg', description: 'Первая помощь при укусе змеи и как отличить ядовитую змею от безопасной.' },
-  { id: 8, title: 'Переломы и вывихи', category: 'Медицина', image: 'images/perelom.jpg', description: 'Как зафиксировать конечность подручными средствами и не навредить пострадавшему.' },
-  { id: 9, title: 'Поиск и очистка воды', category: 'Вода', image: 'images/voda.jfif', description: 'Как найти воду в лесу, можно ли пить из ручья и как очистить её без фильтра.' },
+  // --- Новые 9 тем (с твоими картинками и видео) ---
+  { id: 7, title: 'Змеиные укусы', category: 'Животные', image: 'images/zmei.jpg', description: 'Первая помощь при укусе змеи и как отличить ядовитую змею от безопасной.', video: 'd0625d593a794b12bfe767770e2c6a8c' },
+  { id: 8, title: 'Переломы и вывихи', category: 'Медицина', image: 'images/perelom.jpg', description: 'Как зафиксировать конечность подручными средствами и не навредить пострадавшему.', video: '050478c0d683ff7f9b76a2d25e58ba59' },
+  { id: 9, title: 'Поиск и очистка воды', category: 'Вода', image: 'images/voda.jfif', description: 'Как найти воду в лесу, можно ли пить из ручья и как очистить её без фильтра.', video: 'e115bb4329292bc1259daf6701db7b79' },
   { id: 10, title: 'Подача сигнала SOS', category: 'Спасение', image: 'images/SOS.jpg', description: 'Как привлечь внимание спасателей (костёр, свист, зеркало, знаки).' },
-  { id: 11, title: 'Ожоги и тепловой удар', category: 'Медицина', image: 'images/TEPLO.jpg', description: 'Что делать при ожоге от костра и как помочь при тепловом ударе.' },
-  { id: 12, title: 'Действия при лесном пожаре', category: 'Безопасность', image: 'images/пожары.jpg', description: 'Как выходить из зоны пожара и что делать, если огонь окружил вас.' },
-  { id: 13, title: 'Встреча с волками', category: 'Животные', image: 'images/VOLK.jpg', description: 'Почему нельзя поворачиваться спиной и как отпугнуть стаю.' },
-  { id: 14, title: 'Вязание основных узлов', category: 'Снаряжение', image: 'images/YZEL.jpg', description: 'Базовые узлы (прямой, восьмерка, булинь), которые нужны в походе.' },
+  { id: 11, title: 'Ожоги и тепловой удар', category: 'Медицина', image: 'images/TEPLO.jpg', description: 'Что делать при ожоге от костра и как помочь при тепловом ударе.', video: '77382a5a1ee3e31a267fe8e3ac050f72' },
+  { id: 12, title: 'Действия при лесном пожаре', category: 'Безопасность', image: 'images/пожары.jpg', description: 'Как выходить из зоны пожара и что делать, если огонь окружил вас.', video: '64a91c93e809088d5412e44a53782e8c' },
+  { id: 13, title: 'Встреча с волками', category: 'Животные', image: 'images/VOLK.jpg', description: 'Почему нельзя поворачиваться спиной и как отпугнуть стаю.', video: '8591f1f5148c4f88fd222aadf549c099' },
+  { id: 14, title: 'Вязание основных узлов', category: 'Снаряжение', image: 'images/YZEL.jpg', description: 'Базовые узлы (прямой, восьмерка, булинь), которые нужны в походе.', video: '3f241cca4a7aa6209911f89ae6c979c9' },
   { id: 15, title: 'Гроза и молния', category: 'Погода', image: 'images/groza.jfif', description: 'Где прятаться в лесу и поле, если началась гроза (и где нельзя).' },
 ]
 function getDistanceLabel(route, gpsStats) {
