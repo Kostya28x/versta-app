@@ -1104,14 +1104,13 @@ export default function App() {
         </header>
 
         <section className="map-section">
-          <div className="map-area">
-            <div ref={mapContainer} className="map-container" />
+      
+           
             
              
               
          
-          </div>
-
+        
           <aside className={`route-panel ${panelOpen ? '' : 'route-panel-collapsed'}`}>
             <div className="panel-heading">
               <div>
