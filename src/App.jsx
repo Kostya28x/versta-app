@@ -1628,76 +1628,19 @@ map.resize();
           </div>
         )}
 
-        {authModalOpen && (
-          <div className="route-details-overlay" onClick={() => setAuthModalOpen(false)}>
-            <div className="route-details-clean" style={{ maxWidth: '400px', padding: '30px' }} onClick={e => e.stopPropagation()}>
-              <button className="route-close-clean" onClick={() => setAuthModalOpen(false)}>✕</button>
-              
-              <h2 style={{ color: '#fff', marginTop: 0 }}>
-                {authMode === 'login' ? 'Вход в Версту' : 'Регистрация'}
-              </h2>
-
-              {authError && <p style={{ color: '#d64c3e', fontSize: '14px' }}>{authError}</p>}
-
-              <form onSubmit={handleAuthSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
-                {authMode === 'register' && (
-                  <div>
-                    <label className="field-label" style={{ color: '#a1b09a' }}>Ваше имя</label>
-                    <input type="text" className="panel-input" value={name} onChange={e => setName(e.target.value)} required />
-                  </div>
-                )}
-                
-                <div>
-                  <label className="field-label" style={{ color: '#a1b09a' }}>Email</label>
-                  <input type="email" className="panel-input" value={email} onChange={e => setEmail(e.target.value)} required />
-                </div>
-
-                <div>
-                  <label className="field-label" style={{ color: '#a1b09a' }}>Пароль</label>
-                  <input type="password" className="panel-input" value={password} onChange={e => setPassword(e.target.value)} required />
-                </div>
-
-                <button type="submit" className="top-top-button" style={{ marginTop: '10px', background: '#4ade80', color: '#101713', border: 'none' }}>
-                  {authMode === 'login' ? 'Войти' : 'Создать аккаунт'}
-                </button>
-              </form>
-
-              <p style={{ color: '#a1b09a', marginTop: '20px', textAlign: 'center', fontSize: '14px' }}>
-                {authMode === 'login' ? 'Нет аккаунта? ' : 'Уже есть аккаунт? '}
-                <span 
-                  onClick={() => { setAuthMode(authMode === 'login' ? 'register' : 'login'); setAuthError(''); }}
-                  style={{ color: '#3b82f6', fontWeight: '700', cursor: 'pointer', textDecoration: 'none' }}
-                >
-                  {authMode === 'login' ? 'Зарегистрироваться' : 'Войти'}
-                </span>
-              </p>
-            </div>
-          </div>
-        )}
-
-        {profileOpen && currentUser && (
-          <div className="route-details-overlay" onClick={() => setProfileOpen(false)}>
-            <div 
-              style={{
-                position: 'relative', width: '100%', maxWidth: '750px', maxHeight: '90vh',
-                backgroundColor: '#142119', borderRadius: '24px', border: '1px solid #2a3a30',
-                boxShadow: '0 25px 80px rgba(0, 0, 0, 0.7)', overflow: 'hidden',
-                display: 'flex', flexDirection: 'column'
-              }}
-              onClick={e => e.stopPropagation()}
-            >
-              <button 
-                onClick={() => setProfileOpen(false)}
-                style={{ position: 'absolute', top: '20px', right: '20px', zIndex: 100, background: '#d64c3e', border: 'none', color: '#fff', width: '36px', height: '36px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', fontSize: '18px', fontWeight: 'bold', boxShadow: '0 4px 12px rgba(0,0,0,0.5)' }}
-              >
-                ✕
-              </button>
-
+                    {/* Шапка профиля: Аватарка, Имя, MOD, Почта */}
               <div style={{ display: 'flex', alignItems: 'center', padding: '32px', borderBottom: '1px solid #2a3a30', position: 'relative' }}>
+                
+                {/* Аватарка */}
                 <label 
                   onMouseEnter={() => setAvatarHover(true)}
                   onMouseLeave={() => setAvatarHover(false)}
-                  style={{ display: 'block', width: '100px', height: '100px', minWidth: '100px', borderRadius: '50%', backgroundColor: '#34d399', color: '#101713', position: 'relative', overflow: 'hidden', cursor: 'pointer', border: '3px solid #4ade80', flexShrink: 0 }}
+                  style={{ 
+                    display: 'block', width: '100px', height: '100px', minWidth: '100px', 
+                    borderRadius: '50%', backgroundColor: '#34d399', color: '#101713', 
+                    position: 'relative', overflow: 'hidden', cursor: 'pointer', 
+                    border: '3px solid #4ade80', flexShrink: 0 
+                  }}
                 >
                   <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '900', fontSize: '40px' }}>
                     {currentUser.avatar ? (
@@ -1706,9 +1649,17 @@ map.resize();
                       currentUser.name.charAt(0).toUpperCase()
                     )}
                   </div>
-                  <div style={{ position: 'absolute', inset: 0, backgroundColor: 'rgba(0,0,0,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '36px', color: '#fff', opacity: avatarHover ? 1 : 0, transition: 'opacity 0.2s', pointerEvents: 'none' }}>
+                  
+                  {/* Оверлей для смены аватарки */}
+                  <div style={{ 
+                    position: 'absolute', inset: 0, backgroundColor: 'rgba(0,0,0,0.6)', 
+                    display: 'flex', alignItems: 'center', justifyContent: 'center', 
+                    fontSize: '36px', color: '#fff', opacity: avatarHover ? 1 : 0, 
+                    transition: 'opacity 0.2s', pointerEvents: 'none' 
+                  }}>
                     ✎
                   </div>
+                  
                   <input type="file" accept="image/*" style={{ display: 'none' }} onChange={(e) => {
                     const file = e.target.files[0];
                     if (file) {
@@ -1722,37 +1673,51 @@ map.resize();
                   }} />
                 </label>
 
+                {/* Текст: Имя, MOD, Почта, Дата */}
                 <div style={{ marginLeft: '24px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                  
+                  {/* Имя и плашка MOD */}
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '4px' }}>
-  <h2 style={{ margin: 0, color: '#4ade80', fontSize: '28px', lineHeight: '1', textAlign: 'left' }}>{currentUser.name}</h2>
-  
-  {/* Плашка MOD */}
-  {currentUser.role === 'admin' && (
-    <span style={{ 
-      background: 'rgba(120, 30, 30, 0.4)', 
-      color: '#e57373',                    
-      fontSize: '11px', 
-      fontWeight: '900', 
-      padding: '4px 8px', 
-      borderRadius: '4px',
-      letterSpacing: '0.5px'
-    }}>
-      MOD
-    </span>
-  )}
-</div>
-                  <p style={{ margin: '0 0 6px 0', color: '#d1dfd4', fontSize: '13px', textAlign: 'left' }}>{currentUser.email}</p>
-                  <span style={{ fontSize: '11px', color: '#7a8d7e', textAlign: 'left' }}>
+                    <h2 style={{ margin: 0, color: '#4ade80', fontSize: '28px', lineHeight: '1' }}>
+                      {currentUser.name}
+                    </h2>
+                    
+                    {currentUser.role === 'admin' && (
+                      <span style={{ 
+                        background: 'rgba(120, 30, 30, 0.4)', 
+                        color: '#e57373',                     
+                        fontSize: '11px', 
+                        fontWeight: '900', 
+                        padding: '4px 8px', 
+                        borderRadius: '4px',
+                        letterSpacing: '0.5px'
+                      }}>
+                        MOD
+                      </span>
+                    )}
+                  </div>
+                  
+                  {/* Почта */}
+                  <p style={{ margin: '0 0 6px 0', color: '#d1dfd4', fontSize: '13px' }}>
+                    {currentUser.email}
+                  </p>
+                  
+                  {/* Дата регистрации */}
+                  <span style={{ fontSize: '11px', color: '#7a8d7e' }}>
                     В Версте с {new Date(currentUser.created_at || Date.now()).toLocaleDateString('ru-RU', { year: 'numeric', month: 'long', day: 'numeric' })}
                   </span>
                 </div>
-
+                
+                {/* Шестеренка настроек (справа) */}
                 <button 
                   onClick={() => setProfileTab('settings')}
                   title="Настройки"
-                  style={{ position: 'absolute', top: '24px', right: '24px', background: 'transparent', border: 'none', color: '#8a9c90', cursor: 'pointer', padding: '8px', borderRadius: '50%', transition: 'all 0.2s', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#2a3a30'; e.currentTarget.style.color = '#fff'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = '#8a9c90'; }}
+                  style={{ 
+                    position: 'absolute', top: '24px', right: '24px', 
+                    background: 'transparent', border: 'none', color: '#8a9c90', 
+                    cursor: 'pointer', padding: '8px', borderRadius: '50%', 
+                    transition: 'all 0.2s' 
+                  }}
                 >
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <circle cx="12" cy="12" r="3"></circle>
@@ -1760,271 +1725,6 @@ map.resize();
                   </svg>
                 </button>
               </div>
-
-              <div style={{ display: 'flex', gap: '10px', padding: '0 32px', borderBottom: '1px solid #2a3a30' }}>
-                {['favorites', 'stats', 'reviews', 'achievements', 'settings'].map(tab => (
-                  <button 
-                    key={tab}
-                    onClick={() => setProfileTab(tab)}
-                    style={{ background: 'transparent', border: 'none', padding: '16px 12px', color: profileTab === tab ? '#4ade80' : '#8a9c90', fontSize: '15px', fontWeight: '600', cursor: 'pointer', borderBottom: profileTab === tab ? '2px solid #4ade80' : '2px solid transparent', transition: 'all 0.2s' }}
-                  >
-                    {tab === 'favorites' && 'Избранные'}
-                    {tab === 'stats' && 'Статистика'}
-                    {tab === 'reviews' && 'Мои отзывы'}
-                    {tab === 'achievements' && 'Достижения'}
-                    {tab === 'settings' && 'Настройки'}
-                  </button>
-                ))}
-              </div>
-
-              <div style={{ padding: '32px', overflowY: 'auto', maxHeight: '400px', minHeight: '150px' }}>
-                {profileTab === 'settings' && (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '30px' }}>
-                    <h3 style={{ color: '#fff', margin: '0 0 10px 0' }}>Настройки аккаунта</h3>
-
-                    {settingsMsg.text && (
-                      <div style={{ padding: '10px', borderRadius: '8px', background: settingsMsg.type === 'error' ? 'rgba(214, 76, 62, 0.2)' : 'rgba(74, 222, 128, 0.2)', border: `1px solid ${settingsMsg.type === 'error' ? '#d64c3e' : '#4ade80'}`, color: settingsMsg.type === 'error' ? '#d64c3e' : '#4ade80', fontSize: '14px' }}>
-                        {settingsMsg.text}
-                      </div>
-                    )}
-
-                    <form onSubmit={handleUpdateName} style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                      <label style={{ color: '#a1b09a', fontSize: '13px' }}>Изменить имя</label>
-                      <div style={{ display: 'flex', gap: '10px' }}>
-                        <input type="text" placeholder="Новое имя" value={newName} onChange={(e) => setNewName(e.target.value)} style={{ flex: 1, padding: '10px', borderRadius: '8px', border: '1px solid #2a3a30', background: '#1a241e', color: '#fff', outline: 'none' }} />
-                        <button type="submit" style={{ padding: '10px 20px', background: '#34d399', color: '#101713', border: 'none', borderRadius: '8px', fontWeight: '700', cursor: 'pointer' }}>Сохранить</button>
-                      </div>
-                    </form>
-
-                    <form onSubmit={handleUpdatePassword} style={{ display: 'flex', flexDirection: 'column', gap: '10px', paddingTop: '20px', borderTop: '1px solid #2a3a30' }}>
-                      <label style={{ color: '#a1b09a', fontSize: '13px' }}>Изменить пароль</label>
-                      <input type="password" placeholder="Старый пароль" value={oldPassword} onChange={(e) => setOldPassword(e.target.value)} style={{ padding: '10px', borderRadius: '8px', border: '1px solid #2a3a30', background: '#1a241e', color: '#fff', outline: 'none' }} />
-                      <input type="password" placeholder="Новый пароль" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} style={{ padding: '10px', borderRadius: '8px', border: '1px solid #2a3a30', background: '#1a241e', color: '#fff', outline: 'none' }} />
-                      <button type="submit" style={{ padding: '10px', background: '#e6a65d', color: '#101713', border: 'none', borderRadius: '8px', fontWeight: '700', cursor: 'pointer', marginTop: '5px' }}>Сменить пароль</button>
-                    </form>
-
-                    <div style={{ paddingTop: '20px', borderTop: '1px solid #2a3a30' }}>
-                      <button onClick={() => { handleLogout(); setProfileOpen(false); }} style={{ width: '100%', padding: '12px', background: '#d64c3e', color: '#fff', border: 'none', borderRadius: '10px', fontSize: '16px', fontWeight: '700', cursor: 'pointer' }}>Выйти из аккаунта</button>
-                    </div>
-                  </div>
-                )}
-
-                {profileTab === 'favorites' && (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                    {favorites.length === 0 ? (
-                      <div style={{ textAlign: 'center', color: '#a8b8ac', padding: '20px' }}><p>У вас пока нет избранных маршрутов.</p></div>
-                    ) : (
-                      favorites.map(favId => {
-                        const route = routes.find(r => r.id === favId)
-                        if (!route) return null
-                        return (
-                          <div key={route.id} onClick={() => { setProfileOpen(false); setSelectedRouteId(route.id); setDetailsRoute(route); }} style={{ display: 'flex', gap: '12px', background: '#1a241e', border: '1px solid #2a3a30', borderRadius: '12px', padding: '10px', cursor: 'pointer', alignItems: 'center' }}>
-                            <img src={route.image} alt={route.name} style={{ width: '70px', height: '70px', borderRadius: '8px', objectFit: 'cover' }} />
-                            <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-                              <strong style={{ color: '#fff', fontSize: '15px' }}>{route.name}</strong>
-                              <span style={{ color: '#8a9c90', fontSize: '12px' }}>{route.place} · {route.region}</span>
-                              <span style={{ color: '#4ade80', fontSize: '13px', marginTop: '4px' }}>{getDistanceLabel(route, gpsStats)} · {route.duration}</span>
-                            </div>
-                          </div>
-                        )
-                      })
-                    )}
-                  </div>
-                )}
-
-                                {profileTab === 'stats' && (
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px' }}>
-                    <div style={{ backgroundColor: '#1a241e', border: '1px solid #2a3a30', borderRadius: '16px', padding: '24px', textAlign: 'center' }}>
-                      <strong style={{ display: 'block', fontSize: '28px', color: '#4ade80', marginBottom: '8px' }}>{favorites.length}</strong>
-                      <span style={{ color: '#8a9c90', fontSize: '13px' }}>В избранном</span>
-                    </div>
-                    <div style={{ backgroundColor: '#1a241e', border: '1px solid #2a3a30', borderRadius: '16px', padding: '24px', textAlign: 'center' }}>
-                      <strong style={{ display: 'block', fontSize: '28px', color: '#4ade80', marginBottom: '8px' }}>{myReviews.length}</strong>
-                      <span style={{ color: '#8a9c90', fontSize: '13px' }}>Отзывов</span>
-                    </div>
-                    <div style={{ backgroundColor: '#1a241e', border: '1px solid #2a3a30', borderRadius: '16px', padding: '24px', textAlign: 'center' }}>
-                      <strong style={{ display: 'block', fontSize: '28px', color: '#4ade80', marginBottom: '8px' }}>{myReviews.reduce((acc, rev) => acc + (rev.likes_count || 0), 0)}</strong>
-                      <span style={{ color: '#8a9c90', fontSize: '13px' }}>Лайков</span>
-                    </div>
-                  </div>
-                )}
-
-                {profileTab === 'reviews' && (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                    {myReviews.length === 0 ? (
-                      <div style={{ textAlign: 'center', color: '#a8b8ac', padding: '20px' }}><p>Вы еще не оставляли отзывов.</p></div>
-                    ) : (
-                      myReviews.map(review => {
-                        const route = routes.find(r => r.id === review.route_id)
-                        return (
-                          <div key={review.id} style={{ background: '#1a241e', border: '1px solid #2a3a30', borderRadius: '12px', padding: '16px' }}>
-                            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                              <strong style={{ color: '#4ade80', cursor: 'pointer' }} onClick={() => { setProfileOpen(false); setSelectedRouteId(review.route_id); setDetailsRoute(route); }}>
-                                {route ? route.name : review.route_id}
-                              </strong>
-                              <span style={{ color: '#e6a65d' }}>{'★'.repeat(review.rating)}{'☆'.repeat(5 - review.rating)}</span>
-                            </div>
-                            <p style={{ color: '#d1dfd4', fontSize: '14px', margin: '0 0 8px 0' }}>{review.text}</p>
-                            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', color: '#7a8d7e' }}>
-                              <span>{new Date(review.created_at).toLocaleDateString('ru-RU')}</span>
-                              <span>❤ {review.likes_count}</span>
-                            </div>
-                          </div>
-                        )
-                      })
-                    )}
-                  </div>
-                )}
-
-                {profileTab === 'achievements' && (
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px' }}>
-                    <div style={{ backgroundColor: '#1a241e', border: '1px solid #2a3a30', borderRadius: '16px', padding: '20px', textAlign: 'center', opacity: 0.5 }}>
-                      <div style={{ fontSize: '40px', marginBottom: '12px' }}>🏅</div>
-                      <h4 style={{ margin: '0 0 6px 0', color: '#fff', fontSize: '16px' }}>Первооткрыватель</h4>
-                      <p style={{ margin: 0, color: '#8a9c90', fontSize: '12px' }}>Сохраните первый маршрут</p>
-                    </div>
-                    <div style={{ backgroundColor: '#1a241e', border: '1px solid #2a3a30', borderRadius: '16px', padding: '20px', textAlign: 'center', opacity: 0.5 }}>
-                      <div style={{ fontSize: '40px', marginBottom: '12px' }}>🏔</div>
-                      <h4 style={{ margin: '0 0 6px 0', color: '#fff', fontSize: '16px' }}>Покоритель гор</h4>
-                      <p style={{ margin: 0, color: '#8a9c90', fontSize: '12px' }}>Сохраните 3 горных маршрута</p>
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        )}
-
-        {viewedUser && (
-          <div className="route-details-overlay" onClick={() => setViewedUser(null)} style={{ zIndex: 10000 }}>
-            <button onClick={() => setViewedUser(null)} style={{ position: 'absolute', top: '20px', right: '20px', zIndex: 100, background: '#d64c3e', border: 'none', color: '#fff', width: '36px', height: '36px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', fontSize: '18px', fontWeight: 'bold' }}>
-              ✕
-            </button>
-
-            <div style={{ position: 'relative', width: '100%', maxWidth: '750px', maxHeight: '90vh', backgroundColor: '#142119', borderRadius: '24px', border: '1px solid #2a3a30', boxShadow: '0 25px 80px rgba(0, 0, 0, 0.7)', overflow: 'hidden', display: 'flex', flexDirection: 'column' }} onClick={e => e.stopPropagation()}>
-              <div style={{ display: 'flex', alignItems: 'center', padding: '32px', borderBottom: '1px solid #2a3a30' }}>
-                <div style={{ display: 'block', width: '100px', height: '100px', minWidth: '100px', borderRadius: '50%', backgroundColor: '#34d399', color: '#101713', position: 'relative', overflow: 'hidden', border: '3px solid #4ade80', flexShrink: 0 }}>
-                  <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '900', fontSize: '40px' }}>
-                    {viewedUser.avatar ? (
-                      <img src={viewedUser.avatar} alt="Аватар" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                    ) : (
-                      viewedUser.name.charAt(0).toUpperCase()
-                    )}
-                  </div>
-                </div>
-
-                <div style={{ marginLeft: '24px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
-  <h2 style={{ margin: 0, color: '#4ade80', fontSize: '28px', lineHeight: '1' }}>{viewedUser.name}</h2>
-  
-  {/* Плашка MOD для чужого профиля */}
-  {viewedUser.role === 'admin' && (
-    <span style={{ 
-      background: 'rgba(120, 30, 30, 0.4)', 
-      color: '#e57373',                    
-      fontSize: '11px', 
-      fontWeight: '900', 
-      padding: '4px 8px', 
-      borderRadius: '4px',
-      letterSpacing: '0.5px'
-    }}>
-      MOD
-    </span>
-  )}
-</div>
-                  <span style={{ fontSize: '13px', color: '#7a8d7e' }}>
-                    В Версте с {new Date(viewedUser.date).toLocaleDateString('ru-RU', { year: 'numeric', month: 'long' })}
-                  </span>
-                </div>
-              </div>
-
-              <div style={{ display: 'flex', gap: '10px', padding: '0 32px', borderBottom: '1px solid #2a3a30' }}>
-                {['favorites', 'stats', 'reviews', 'achievements'].map(tab => (
-                  <button key={tab} onClick={() => setProfileTab(tab)} style={{ background: 'transparent', border: 'none', padding: '16px 12px', color: profileTab === tab ? '#4ade80' : '#8a9c90', fontSize: '15px', fontWeight: '600', cursor: 'pointer', borderBottom: profileTab === tab ? '2px solid #4ade80' : '2px solid transparent', transition: 'all 0.2s' }}>
-                    {tab === 'favorites' && 'Избранные'}
-                    {tab === 'stats' && 'Статистика'}
-                    {tab === 'reviews' && 'Мои отзывы'}
-                    {tab === 'achievements' && 'Достижения'}
-                  </button>
-                ))}
-              </div>
-
-              <div style={{ padding: '32px', overflowY: 'auto', maxHeight: '400px', minHeight: '150px' }}>
-                                {profileTab === 'favorites' && (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                    {viewedUserFavorites.length === 0 ? (
-                      <div style={{ textAlign: 'center', color: '#a8b8ac', padding: '20px' }}>
-                        <p>У пользователя пока нет избранных маршрутов.</p>
-                      </div>
-                    ) : (
-                      viewedUserFavorites.map(favId => {
-                        const route = routes.find(r => r.id === favId)
-                        if (!route) return null
-                        return (
-                          <div key={route.id} onClick={() => { setViewedUser(null); setSelectedRouteId(route.id); setDetailsRoute(route); }} style={{ display: 'flex', gap: '12px', background: '#1a241e', border: '1px solid #2a3a30', borderRadius: '12px', padding: '10px', cursor: 'pointer', alignItems: 'center' }}>
-                            <img src={route.image} alt={route.name} style={{ width: '70px', height: '70px', borderRadius: '8px', objectFit: 'cover' }} />
-                            <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-                              <strong style={{ color: '#fff', fontSize: '15px' }}>{route.name}</strong>
-                              <span style={{ color: '#8a9c90', fontSize: '12px' }}>{route.place} · {route.region}</span>
-                              <span style={{ color: '#4ade80', fontSize: '13px', marginTop: '4px' }}>{getDistanceLabel(route, gpsStats)} · {route.duration}</span>
-                            </div>
-                          </div>
-                        )
-                      })
-                    )}
-                  </div>
-                )}
-
-                {profileTab === 'stats' && (
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px' }}>
-                    <div style={{ backgroundColor: '#1a241e', border: '1px solid #2a3a30', borderRadius: '16px', padding: '24px', textAlign: 'center' }}>
-                      <strong style={{ display: 'block', fontSize: '28px', color: '#4ade80', marginBottom: '8px' }}>{viewedUserFavorites.length}</strong>
-                      <span style={{ color: '#8a9c90', fontSize: '13px' }}>В избранном</span>
-                    </div>
-                    <div style={{ backgroundColor: '#1a241e', border: '1px solid #2a3a30', borderRadius: '16px', padding: '24px', textAlign: 'center' }}>
-                      <strong style={{ display: 'block', fontSize: '28px', color: '#4ade80', marginBottom: '8px' }}>{viewedUserReviews.length}</strong>
-                      <span style={{ color: '#8a9c90', fontSize: '13px' }}>Отзывов</span>
-                    </div>
-                    <div style={{ backgroundColor: '#1a241e', border: '1px solid #2a3a30', borderRadius: '16px', padding: '24px', textAlign: 'center' }}>
-                      <strong style={{ display: 'block', fontSize: '28px', color: '#4ade80', marginBottom: '8px' }}>{viewedUserReviews.reduce((acc, rev) => acc + (rev.likes_count || 0), 0)}</strong>
-                      <span style={{ color: '#8a9c90', fontSize: '13px' }}>Лайков</span>
-                    </div>
-                  </div>
-                )}
-
-                {profileTab === 'reviews' && (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                    {viewedUserReviews.length === 0 ? (
-                      <div style={{ textAlign: 'center', color: '#a8b8ac', padding: '20px' }}>
-                        <p>Пользователь еще не оставлял отзывов.</p>
-                      </div>
-                    ) : (
-                      viewedUserReviews.map(review => {
-                        const route = routes.find(r => r.id === review.route_id)
-                        return (
-                          <div key={review.id} style={{ background: '#1a241e', border: '1px solid #2a3a30', borderRadius: '12px', padding: '16px' }}>
-                            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                              <strong style={{ color: '#4ade80', cursor: 'pointer' }} onClick={() => { setViewedUser(null); setSelectedRouteId(review.route_id); setDetailsRoute(route); }}>
-                                {route ? route.name : review.route_id}
-                              </strong>
-                              <span style={{ color: '#e6a65d' }}>{'★'.repeat(review.rating)}{'☆'.repeat(5 - review.rating)}</span>
-                            </div>
-                            <p style={{ color: '#d1dfd4', fontSize: '14px', margin: '0 0 8px 0' }}>{review.text}</p>
-                            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', color: '#7a8d7e' }}>
-                              <span>{new Date(review.created_at).toLocaleDateString('ru-RU')}</span>
-                              <span>❤ {review.likes_count}</span>
-                            </div>
-                          </div>
-                        )
-                      })
-                    )}
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        )}
-
 
 
                 {/* МОДАЛЬНОЕ ОКНО С ВИДЕО */}
