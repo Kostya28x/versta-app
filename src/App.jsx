@@ -531,7 +531,6 @@ export default function App() {
   const [currentThreadTitle, setCurrentThreadTitle] = useState('')
   const [currentThreadPosts, setCurrentThreadPosts] = useState([])
   const [newPostText, setNewPostText] = useState('')
-  const [newYearMode, setNewYearMode] = useState(false)
 
   // --- ЭФФЕКТЫ ---
   useEffect(() => {
@@ -885,34 +884,7 @@ export default function App() {
 
   // --- РЕНДЕР ---
   return (
-
-
-        <>
-      {/* --- НОВОГОДНИЕ УКРАШЕНИЯ --- */}
-      {newYearMode && (
-        <>
-          {/* Гирлянда */}
-          <div className="garland">
-            {Array.from({ length: 30 }).map((_, i) => (
-              <div key={i} className="garland-bulb" style={{ animationDelay: `${i * 0.1}s` }} />
-            ))}
-          </div>
-
-          {/* Снежинки */}
-          <div className="snowflakes">
-            {Array.from({ length: 20 }).map((_, i) => (
-              <div key={i} className="snowflake" style={{ 
-                left: `${Math.random() * 100}%`, 
-                animationDelay: `${Math.random() * 5}s`,
-                animationDuration: `${5 + Math.random() * 5}s`
-              }}>❄</div>
-            ))}
-          </div>
-        </>
-      )}
-      {/* --- КОНЕЦ УКРАШЕНИЙ --- */}
-
-    
+    <>
       {/* ===== СТРАНИЦА TOP-10 ===== */}
       {topOpen && (
         <main className="top-page">
@@ -1102,13 +1074,8 @@ export default function App() {
         </div>
       )}
 
-
-
-
-
       {/* ===== ГЛАВНЫЙ ЭКРАН (КАРТА) ===== */}
       <main className="versta-app dark-theme" style={{ display: 'flex' }}>
-        <main className={`versta-app dark-theme ${newYearMode ? 'new-year-trees' : ''}`} style={{ display: 'flex' }}></main>
         <header className="topbar">
           <div className="topbar-inner">
             <div className="brand">
@@ -1119,17 +1086,6 @@ export default function App() {
               </div>
             </div>
             <div className="topbar-actions" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-              <button 
-  className="top-top-button" 
-  onClick={() => setNewYearMode(!newYearMode)}
-  style={{ 
-    background: newYearMode ? '#d64c3e' : 'transparent',
-    color: newYearMode ? '#fff' : '#e6a65d',
-    borderColor: newYearMode ? '#d64c3e' : '#e6a65d'
-  }}
->
-  {newYearMode ? '🎄 Выкл' : '🎄 Вкл'}
-</button>
               <button className="top-top-button" onClick={() => setForumOpen(true)}>💬 Форум</button>
               <button className="top-top-button" onClick={() => setSurvivalOpen(true)}>🏕 Выживание</button>
               <button className="top-top-button" onClick={() => setTopOpen(true)}>★ TOP-10</button>
