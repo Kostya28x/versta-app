@@ -428,6 +428,9 @@ img.brand-logo {
   margin: 0;
   width: 100%;
   height: 70px;
+    position: relative;   /* обязательно — иначе гирлянда улетит не туда */
+  overflow: visible;    /* иначе лампочки обрежутся по границе */
+  z-index: 50;   
 }
 
 .topbar-inner {
