@@ -40,14 +40,14 @@ button {
 .map-section {
   display: flex;
   flex: 1;
-  min-height: 0; /* Это важно, чтобы карта не сжималась */
+  min-height: 0;
 }
 
 .map-area {
   position: relative;
   flex: 1;
   min-width: 0;
-  min-height: 0; /* Это тоже важно */
+  min-height: 0;
 }
 
 .map-container {
@@ -220,7 +220,7 @@ button {
   text-align: left;
   overflow: hidden;
   transition: 0.2s;
-  height: 190px; /* Фиксированная высота для ровности */
+  height: 190px;
 }
 
 .route-list-card:hover, .route-list-card-active {
@@ -763,7 +763,8 @@ button {
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  padding: 0 24px; /* Отступы от краев */
+  max-width: 1400px;
+  padding: 0 24px;
   height: 100%;
 }
 
@@ -826,52 +827,42 @@ img.brand-logo {
 }
 
 /* =================================
-   АДАПТИВНОСТЬ (МОБИЛЬНЫЕ)
+   АДАПТИВНОСТЬ (ТОЛЬКО ДЛЯ ТЕЛЕФОНОВ)
 ================================= */
-
-/* Планшеты */
-@media (max-width: 1000px) {
-  .top-places-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* Телефоны */
 @media (max-width: 700px) {
   .topbar {
-    height: 60px;
+    height: 56px;
+    padding: 0 10px;
   }
   .brand-text p {
     display: none;
   }
   img.brand-logo {
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
   }
   .brand-text h1 {
-    font-size: 18px;
+    font-size: 16px;
   }
-  
   .topbar-actions {
     gap: 6px;
   }
   .top-top-button {
-    padding: 8px 10px;
-    font-size: 11px;
+    padding: 6px 8px;
+    font-size: 10px;
   }
 
   .map-section {
     flex-direction: column;
   }
   .map-area {
-    flex: 1 1 50%;
-    min-height: 250px;
+    flex: 1 1 55%;
+    min-height: 220px;
   }
-  
   .route-panel {
     width: 100%;
     min-width: 0;
-    max-height: 50vh;
+    max-height: 45vh;
     border-top: 1px solid #2a3a30;
     border-left: 0;
   }
@@ -880,19 +871,8 @@ img.brand-logo {
     max-height: 60px;
   }
   
-  .route-list-card {
-    height: 160px; /* Чуть компактнее на телефоне */
-  }
-  .route-card-img {
-    height: 70px;
-  }
-  .route-card-top strong {
-    font-size: 14px;
-  }
-
   .top-page-header {
     flex-wrap: wrap;
-    gap: 15px;
     padding-bottom: 20px;
   }
   .top-page-title {
@@ -903,16 +883,11 @@ img.brand-logo {
     font-size: 28px;
   }
   .top-page-count {
-    display: none; /* Скрываем счетчик на мобильном для экономии места */
+    display: none;
   }
   .top-page-intro {
     display: block;
-    margin-bottom: 20px;
   }
-  .top-page-intro h2 {
-    font-size: 22px;
-  }
-  
   .top-places-grid {
     grid-template-columns: 1fr;
   }
@@ -920,7 +895,12 @@ img.brand-logo {
     height: 200px;
   }
 
-  /* Карточка маршрута на телефоне */
+  .route-details-clean {
+    width: 95vw;
+    max-width: 95vw;
+    max-height: 95vh;
+    border-radius: 12px;
+  }
   .route-hero-image {
     height: 240px;
   }
@@ -939,16 +919,5 @@ img.brand-logo {
   }
   .route-content-clean {
     padding: 20px;
-  }
-}
-
-/* Очень маленькие экраны */
-@media (max-width: 400px) {
-  .top-top-button {
-    padding: 6px 8px;
-    font-size: 10px;
-  }
-  .route-panel {
-    max-height: 55vh;
   }
 }
