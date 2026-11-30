@@ -885,7 +885,34 @@ export default function App() {
 
   // --- РЕНДЕР ---
   return (
-    <>
+
+
+        <>
+      {/* --- НОВОГОДНИЕ УКРАШЕНИЯ --- */}
+      {newYearMode && (
+        <>
+          {/* Гирлянда */}
+          <div className="garland">
+            {Array.from({ length: 30 }).map((_, i) => (
+              <div key={i} className="garland-bulb" style={{ animationDelay: `${i * 0.1}s` }} />
+            ))}
+          </div>
+
+          {/* Снежинки */}
+          <div className="snowflakes">
+            {Array.from({ length: 20 }).map((_, i) => (
+              <div key={i} className="snowflake" style={{ 
+                left: `${Math.random() * 100}%`, 
+                animationDelay: `${Math.random() * 5}s`,
+                animationDuration: `${5 + Math.random() * 5}s`
+              }}>❄</div>
+            ))}
+          </div>
+        </>
+      )}
+      {/* --- КОНЕЦ УКРАШЕНИЙ --- */}
+
+    
       {/* ===== СТРАНИЦА TOP-10 ===== */}
       {topOpen && (
         <main className="top-page">
@@ -1075,27 +1102,8 @@ export default function App() {
         </div>
       )}
 
-{newYearMode && (
-  <>
-    {/* Гирлянда сверху */}
-    <div className="garland">
-      {Array.from({ length: 30 }).map((_, i) => (
-        <div key={i} className="garland-bulb" style={{ animationDelay: `${i * 0.1}s` }} />
-      ))}
-    </div>
 
-    {/* Снежинки */}
-    <div className="snowflakes">
-      {Array.from({ length: 20 }).map((_, i) => (
-        <div key={i} className="snowflake" style={{ 
-          left: `${Math.random() * 100}%`, 
-          animationDelay: `${Math.random() * 5}s`,
-          animationDuration: `${5 + Math.random() * 5}s`
-        }}>❄</div>
-      ))}
-    </div>
-  </>
-)}
+
 
 
       {/* ===== ГЛАВНЫЙ ЭКРАН (КАРТА) ===== */}
