@@ -510,7 +510,88 @@ img.brand-logo {
 }
 
 
+/* =================================
+   НОВОГОДНИЙ РЕЖИМ
+================================= */
 
+/* Гирлянда */
+.garland {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 20px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  z-index: 99999;
+  pointer-events: none;
+  padding-top: 5px;
+}
+
+.garland-bulb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #d64c3e;
+  box-shadow: 0 0 10px #d64c3e, 0 0 20px #d64c3e;
+  animation: blink 1.5s infinite alternate;
+}
+
+@keyframes blink {
+  0% { 
+    background: #d64c3e; 
+    box-shadow: 0 0 10px #d64c3e, 0 0 20px #d64c3e; 
+  }
+  50% { 
+    background: #e6a65d; 
+    box-shadow: 0 0 10px #e6a65d, 0 0 20px #e6a65d; 
+  }
+  100% { 
+    background: #4ade80; 
+    box-shadow: 0 0 10px #4ade80, 0 0 20px #4ade80; 
+  }
+}
+
+/* Снежинки */
+.snowflakes {
+  position: fixed;
+  top: -50px;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 99998;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  color: #fff;
+  font-size: 18px;
+  opacity: 0.6;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-50px) rotate(0deg); }
+  100% { transform: translateY(100vh) rotate(360deg); }
+}
+
+/* Ёлочки в углах */
+.new-year-trees::before,
+.new-year-trees::after {
+  content: "🎄";
+  position: fixed;
+  font-size: 60px;
+  z-index: 99997;
+  pointer-events: none;
+  bottom: 20px;
+  opacity: 0.7;
+  filter: drop-shadow(0 0 10px rgba(74, 222, 128, 0.5));
+}
+.new-year-trees::before { left: 20px; }
+.new-year-trees::after { right: 20px; }
 
 
 
