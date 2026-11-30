@@ -40,14 +40,14 @@ button {
 .map-section {
   display: flex;
   flex: 1;
-  min-height: 0;
+  min-height: 0; /* Это важно, чтобы карта не сжималась */
 }
 
 .map-area {
   position: relative;
   flex: 1;
   min-width: 0;
-  min-height: 0;
+  min-height: 0; /* Это тоже важно */
 }
 
 .map-container {
@@ -763,8 +763,7 @@ button {
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  max-width: 1400px;
-  padding: 0 24px;
+  padding: 0 24px; /* Отступы от краев */
   height: 100%;
 }
 

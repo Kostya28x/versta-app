@@ -1106,11 +1106,10 @@ export default function App() {
         <section className="map-section">
           <div className="map-area">
             <div ref={mapContainer} className="map-container" />
-            <div className="map-legend">
-              <strong>Карта маршрутов</strong>
-              <span>Нажми на круг с числом, чтобы приблизить карту.</span>
-              <span>Нажми на точку, чтобы посмотреть маршрут.</span>
-            </div>
+            
+             
+              
+         
           </div>
 
           <aside className={`route-panel ${panelOpen ? '' : 'route-panel-collapsed'}`}>
