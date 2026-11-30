@@ -1,14 +1,8 @@
-/* =================================
-   БАЗОВЫЕ СБРОСЫ
-================================= */
 * { box-sizing: border-box; }
 html, body, #root { width: 100%; height: 100%; margin: 0; }
 body { font-family: Inter, Arial, sans-serif; color: #e5eee8; background: #101713; }
 button, input, select { font: inherit; cursor: pointer; }
 
-/* =================================
-   ГЛАВНЫЙ ЭКРАН (КАРТА)
-================================= */
 .versta-app { display: flex; flex-direction: column; width: 100%; height: 100%; }
 .map-section { display: flex; flex: 1; min-height: 0; }
 .map-area { position: relative; flex: 1; min-width: 0; min-height: 0; }
@@ -16,73 +10,16 @@ button, input, select { font: inherit; cursor: pointer; }
 .map-legend { position: absolute; z-index: 1; bottom: 18px; left: 18px; padding: 10px 14px; border: 1px solid #dce6dc; border-radius: 12px; background: #ffffffed; font-size: 12px; color: #62766b; }
 .map-legend strong { color: #174d35; display: block; margin-bottom: 4px; }
 
-/* =================================
-   ШАПКА САЙТА
-================================= */
-.topbar {
-  display: flex;
-  justify-content: center;
-  background: #15251c;
-  border-bottom: 1px solid #2a3a30;
-  color: #fff;
-  padding: 0;
-  margin: 0;
-  width: 100%;
-  height: 70px;
-  z-index: 10;
-}
-.topbar-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  padding: 0 24px;
-  height: 100%;
-}
+.topbar { display: flex; justify-content: center; background: #15251c; border-bottom: 1px solid #2a3a30; color: #fff; padding: 0; margin: 0; width: 100%; height: 70px; }
+.topbar-inner { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 0 24px; height: 100%; }
 .brand { display: flex; align-items: center; gap: 16px; }
-img.brand-logo {
-  width: 60px;
-  height: 60px;
-  object-fit: contain;
-  border-radius: 12px;
-  border: 2px solid #4ade80;
-  padding: 2px;
-  background: #101713;
-  flex-shrink: 0;
-}
-.brand-text { display: flex; flex-direction: column; }
-.brand-text h1 {
-  margin: 0;
-  font-family: 'Georgia', serif;
-  font-size: 28px;
-  letter-spacing: 4px;
-  color: #f3f0e5;
-  line-height: 1.1;
-}
-.brand-text p {
-  margin: 4px 0 0;
-  font-size: 11px;
-  letter-spacing: 1.5px;
-  color: #a1b09a;
-  text-transform: uppercase;
-}
+img.brand-logo { width: 60px; height: 60px; object-fit: contain; border-radius: 12px; border: 2px solid #4ade80; padding: 2px; background: #101713; flex-shrink: 0; }
+.brand-text h1 { margin: 0; font-family: 'Georgia', serif; font-size: 28px; letter-spacing: 4px; color: #f3f0e5; line-height: 1.1; }
+.brand-text p { margin: 4px 0 0; font-size: 11px; letter-spacing: 1.5px; color: #a1b09a; text-transform: uppercase; }
 .topbar-actions { display: flex; align-items: center; gap: 16px; }
-.top-top-button {
-  padding: 10px 20px;
-  border: 1px solid #e6a65d;
-  border-radius: 10px;
-  background: transparent;
-  color: #e6a65d;
-  font-size: 14px;
-  font-weight: 700;
-  transition: all 0.2s;
-  white-space: nowrap;
-}
+.top-top-button { padding: 10px 20px; border: 1px solid #e6a65d; border-radius: 10px; background: transparent; color: #e6a65d; font-size: 14px; font-weight: 700; transition: all 0.2s; white-space: nowrap; }
 .top-top-button:hover { background: #e6a65d; color: #101713; }
 
-/* =================================
-   ПРАВАЯ ПАНЕЛЬ (ФИЛЬТРЫ)
-================================= */
 .route-panel { position: relative; z-index: 2; display: flex; flex-direction: column; width: 380px; min-width: 320px; height: 100%; background: #101713; border-left: 1px solid #2a3a30; box-shadow: -5px 0 20px rgba(0,0,0,0.2); }
 .route-panel-collapsed { width: 54px; min-width: 54px; }
 .route-panel-collapsed .panel-heading > div { display: none; }
@@ -112,9 +49,6 @@ img.brand-logo {
 .route-meta { color: #4ade80; font-size: 13px; font-weight: 600; margin: 0; }
 .empty-results { padding: 18px; border: 1px dashed #34443a; border-radius: 10px; color: #8a9c90; text-align: center; font-size: 12px; }
 
-/* =================================
-   POPUP НА КАРТЕ
-================================= */
 .maplibregl-popup-content { padding: 0; border-radius: 16px; overflow: hidden; background: #101713; border: 1px solid #2a3a30; }
 .popup-image { width: 100%; height: 120px; object-fit: cover; display: block; }
 .popup-body { padding: 16px; }
@@ -127,9 +61,6 @@ img.brand-logo {
 .popup-close-btn { position: absolute; top: 10px; right: 10px; z-index: 5; width: 32px; height: 32px; background: #d64c3e; color: white; border: none; border-radius: 50%; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.5); }
 .popup-close-btn:hover { background: #ff5c4d; }
 
-/* =================================
-   КАРТОЧКА МАРШРУТА (Clean UI)
-================================= */
 .route-details-overlay { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(10, 15, 12, 0.85); backdrop-filter: blur(8px); }
 .route-details-clean { position: relative; width: 100%; max-width: 800px; max-height: 95vh; background: #101713; border-radius: 24px; overflow-y: auto; overflow-x: hidden; box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6); border: 1px solid #2a3a30; animation: slideUp 0.3s ease-out; scrollbar-width: none; }
 .route-details-clean::-webkit-scrollbar { display: none; }
@@ -160,9 +91,6 @@ img.brand-logo {
 .route-season-clean span { display: block; font-size: 11px; letter-spacing: 2px; color: #7a8d7e; font-weight: 700; margin-bottom: 8px; }
 .route-season-clean strong { font-size: 18px; color: #fff; }
 
-/* =================================
-   TOP-10 PAGE
-================================= */
 .top-page { position: fixed; inset: 0; z-index: 9999999; background: #101713; color: #f3f1e9; padding: 30px 5%; overflow-y: auto; }
 .top-page-header { display: flex; align-items: center; justify-content: space-between; gap: 25px; padding-bottom: 35px; border-bottom: 1px solid #34443a; }
 .top-back-button { background: #202e25; color: #fff; border: 1px solid #455a49; padding: 14px 20px; border-radius: 10px; font-size: 15px; transition: 0.2s; }
@@ -193,9 +121,6 @@ img.brand-logo {
 .top-place-description { color: #b4beb5; line-height: 1.65; min-height: 75px; }
 .top-place-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #34443a; padding-top: 16px; margin-top: 18px; font-size: 12px; color: #b5c69d; }
 
-/* =================================
-   АДАПТАЦИЯ
-================================= */
 @media (max-width: 1000px) { .top-places-grid { grid-template-columns: repeat(2, 1fr); } }
 
 @media (max-width: 700px) {
@@ -215,4 +140,3 @@ img.brand-logo {
   .route-stats-clean { display: grid; grid-template-columns: repeat(2, 1fr); padding: 20px; }
   .route-content-clean { padding: 20px; }
 }
-
