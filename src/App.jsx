@@ -1127,6 +1127,24 @@ map.resize();
                 </p>
               </div>
             )}
+            {currentUser && currentUser.role === 'admin' && (
+  <button 
+    onClick={async (e) => {
+      e.stopPropagation();
+      if (!window.confirm('Удалить всю тему?')) return;
+      const res = await fetch(`https://versta-api.de2.netrun.io/api/v1/forum/threads/${thread.id}`, {
+        method: 'DELETE',
+        credentials: 'include'
+      });
+      if (res.ok) {
+        setThreads(threads.filter(t => t.id !== thread.id));
+      }
+    }}
+    style={{ background: 'transparent', border: 'none', color: '#d64c3e', cursor: 'pointer', marginLeft: '10px', fontSize: '14px' }}
+  >
+    🗑
+  </button>
+)}
 
                             {/* Список тем */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1px', background: '#2a3a30', borderRadius: '12px', overflow: 'hidden', border: '1px solid #2a3a30' }}>
@@ -1312,13 +1330,17 @@ map.resize();
                   onClick={() => setProfileOpen(true)}
                   style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', padding: '6px 12px', borderRadius: '30px', background: '#1a241e', border: '1px solid #2a3a30' }}
                 >
-                  <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: '#34d399', color: '#101713', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '900', fontSize: '16px', overflow: 'hidden' }}>
-                    {currentUser.avatar ? (
-                      <img src={currentUser.avatar} alt="Аватар" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                    ) : (
-                      currentUser.name.charAt(0).toUpperCase()
-                    )}
-                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '4px' }}>
+  <h2 style={{ margin: 0, color: '#4ade80', fontSize: '28px', lineHeight: '1', textAlign: 'left' }}>{currentUser.name}</h2>
+  {currentUser.role === 'admin' && (
+    <span style={{ 
+      background: 'rgba(120, 30, 30, 0.4)', color: '#e57373', 
+      fontSize: '11px', fontWeight: '900', padding: '4px 8px', borderRadius: '4px' 
+    }}>
+      MOD
+    </span>
+  )}
+</div>
                   <span style={{ color: '#fff', fontSize: '14px', fontWeight: '600' }}>{currentUser.name}</span>
                 </div>
               ) : (
