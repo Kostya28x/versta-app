@@ -533,6 +533,7 @@ export default function App() {
   const [currentThreadTitle, setCurrentThreadTitle] = useState('')
   const [currentThreadPosts, setCurrentThreadPosts] = useState([])
   const [newPostText, setNewPostText] = useState('')
+  const [newYearMode, setNewYearMode] = useState(true)
 
   // --- ЭФФЕКТЫ ---
   useEffect(() => {
@@ -884,6 +885,14 @@ export default function App() {
     }
   }
 
+
+const snowflakes = useMemo(() =>
+  Array.from({ length: 20 }, () => ({
+    left: Math.random() * 100,
+    delay: Math.random() * 5,
+    duration: 5 + Math.random() * 5,
+  })), [])
+
   // --- РЕНДЕР ---
     return (
     <>
@@ -897,11 +906,15 @@ export default function App() {
           </div>
           <div className="snowflakes">
             {Array.from({ length: 20 }).map((_, i) => (
-              <div key={i} className="snowflake" style={{ 
-                left: `${Math.random() * 100}%`, 
-                animationDelay: `${Math.random() * 5}s`,
-                animationDuration: `${5 + Math.random() * 5}s`
-              }}>❄</div>
+              <div className="snowflakes" aria-hidden="true">
+  {snowflakes.map((s, i) => (
+    <div key={i} className="snowflake" style={{
+      left: `${s.left}%`,
+      animationDelay: `${s.delay}s`,
+      animationDuration: `${s.duration}s`,
+    }}>❄</div>
+  ))}
+</div>
             ))}
           </div>
         </>
@@ -1184,7 +1197,7 @@ export default function App() {
       <main className="versta-app dark-theme" style={{ display: 'flex' }}>
         <header className="topbar">
           <Garland />                     {/* ← гирлянда */}
-  <div className="topbar-inner"></div>
+ 
           <div className="topbar-inner" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', padding: '0 24px', height: '100%' }}>
             <div className="brand">
               <img className="brand-logo" src="VERSTA-Photoroom.png" alt="Логотип Верста" />
