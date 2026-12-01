@@ -886,12 +886,7 @@ export default function App() {
   }
 
 
-const snowflakes = useMemo(() =>
-  Array.from({ length: 20 }, () => ({
-    left: Math.random() * 100,
-    delay: Math.random() * 5,
-    duration: 5 + Math.random() * 5,
-  })), [])
+
 
   // --- РЕНДЕР ---
     return (
@@ -904,19 +899,7 @@ const snowflakes = useMemo(() =>
               <div key={i} className="garland-bulb" style={{ animationDelay: `${i * 0.1}s` }} />
             ))}
           </div>
-          <div className="snowflakes">
-            {Array.from({ length: 20 }).map((_, i) => (
-              <div className="snowflakes" aria-hidden="true">
-  {snowflakes.map((s, i) => (
-    <div key={i} className="snowflake" style={{
-      left: `${s.left}%`,
-      animationDelay: `${s.delay}s`,
-      animationDuration: `${s.duration}s`,
-    }}>❄</div>
-  ))}
-</div>
-            ))}
-          </div>
+          
         </>
       )}
 

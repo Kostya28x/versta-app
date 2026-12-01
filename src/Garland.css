@@ -8,7 +8,7 @@
   right: 0;
   height: 60px;            /* высота провиса провода */
   pointer-events: none;    /* ← ключевое: клики проходят сквозь */
-  z-index: 20;             /* выше фона, но ниже модальных окон */
+  z-index: 1;             /* выше фона, но ниже модальных окон */
   overflow: visible;       /* лампочки не обрезаются */
 }
 
@@ -29,10 +29,12 @@
   margin-left: -4.5px;     /* центрирование по X */
   border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
   background: var(--bulb-color);
-  box-shadow:
-    0 0 6px var(--bulb-color),
-    0 0 14px var(--bulb-color),
-    0 0 26px color-mix(in srgb, var(--bulb-color) 55%, transparent);
+   box-shadow:
+    0 0 8px var(--bulb-color),
+    0 0 18px var(--bulb-color),
+    0 0 34px var(--bulb-color),
+    0 0 60px color-mix(in srgb, var(--bulb-color) 70%, transparent);
+
   animation: bulb-glow 2s ease-in-out infinite;
   transform-origin: top center;
   will-change: opacity, filter, transform;  /* подсказка браузеру для GPU */
@@ -54,17 +56,16 @@
 /* Анимация мерцания */
 @keyframes bulb-glow {
   0%, 100% {
-    opacity: 0.4;
-    filter: brightness(0.6);
-    transform: scale(0.92);
+    opacity: 0.65;
+    filter: brightness(1) drop-shadow(0 0 2px var(--bulb-color));
+    transform: scale(1);
   }
   50% {
     opacity: 1;
-    filter: brightness(1.35);
-    transform: scale(1.06);
+    filter: brightness(2) drop-shadow(0 0 6px var(--bulb-color));
+    transform: scale(1.15);
   }
 }
-
 /* Доступность: уважаем настройку «уменьшить движение» */
 @media (prefers-reduced-motion: reduce) {
   .garland-bulb {
