@@ -342,9 +342,22 @@ img.brand-logo {
 .top-back-button { background: #202e25; color: #fff; border: 1px solid #455a49; padding: 14px 20px; border-radius: 10px; font-size: 15px; transition: 0.2s; }
 .top-back-button:hover { background: #31523b; }
 .top-page-title { text-align: center; }
-.top-page-title > span, .top-page-intro > div > span { color: #b3c59b; letter-spacing: 3px; font-size: 12px; font-weight: 700; }
-.top-page-title h1 { font-size: clamp(32px, 5vw, 54px); margin: 10px 0; }
-.top-page-title p { color: #aab5a8; }
+.top-page-title {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* Добавляем отступ между заголовком и подзаголовком */
+}
+
+.top-page-title h1 {
+  font-size: clamp(32px, 5vw, 54px);
+  margin: 0; /* Убираем лишние отступы у h1 */
+}
+
+.top-page-title p {
+  color: #aab5a8;
+  margin: 0; /* Убираем лишние отступы у p */
+}
 .top-page-count { display: flex; flex-direction: column; align-items: center; color: #aab5a8; }
 .top-page-count strong { font-size: 38px; color: #d3bd81; }
 .top-page-content { max-width: 1500px; margin: 50px auto; }

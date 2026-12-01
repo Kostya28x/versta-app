@@ -4,6 +4,8 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import './App.css'
 import maplibreWorker from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import { registerUser, loginUser, getMe, logoutUser, updateAvatar, getFavorites, addFavorite, removeFavorite, updateName, updatePassword, getReviews, addReview, toggleLike, getAllRatings, getMyReviews, getUserFavorites, getUserReviews, deleteReview } from './api'
+import Garland from './Garland'
+
 
 maplibregl.setWorkerUrl(maplibreWorker)
 
@@ -1044,39 +1046,119 @@ export default function App() {
       )}
 
       {/* ===== ОКНО ВНУТРИ ТЕМЫ ФОРУМА ===== */}
+            {/* ===== СТРАНИЦА ТЕМЫ ФОРУМА ===== */}
       {forumThreadOpen && (
-        <div className="route-details-overlay" onClick={() => setForumThreadOpen(false)} style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, zIndex: 9999999, display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(10, 15, 12, 0.9)' }}>
-          <div className="route-details-clean" style={{ maxWidth: '800px', width: '90%', padding: '30px', display: 'flex', flexDirection: 'column', maxHeight: '90vh', background: '#142119', border: '1px solid #2a3a30', borderRadius: '24px' }} onClick={e => e.stopPropagation()}>
-            <button className="route-close-clean" onClick={() => setForumThreadOpen(false)}>✕</button>
-            <h2 style={{ color: '#fff', marginTop: 0 }}>{currentThreadTitle}</h2>
-            <div style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '16px', marginBottom: '20px' }}>
+        <main className="top-page">
+          <header className="top-page-header" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '15px' }}>
+            
+            {/* Хлебные крошки и кнопка назад */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+              <button 
+                className="top-back-button" 
+                onClick={() => setForumThreadOpen(false)}
+              >
+                ← Вернуться в форум
+              </button>
+              
+              <div style={{ color: '#8a9c90', fontSize: '14px' }}>
+                <span 
+                  style={{ cursor: 'pointer', color: '#4ade80' }} 
+                  onClick={() => setForumThreadOpen(false)}
+                >
+                  Форум
+                </span>
+                <span style={{ margin: '0 8px' }}>/</span>
+                <span style={{ color: '#fff' }}>{currentThreadTitle}</span>
+              </div>
+            </div>
+
+            {/* Заголовок темы */}
+            <div className="top-page-title" style={{ textAlign: 'left', width: '100%', marginTop: '10px' }}>
+              <h1 style={{ fontSize: '32px', margin: 0 }}>{currentThreadTitle}</h1>
+            </div>
+          </header>
+
+          <section className="top-page-content" style={{ maxWidth: '900px' }}>
+            
+            {/* Список сообщений */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginBottom: '30px' }}>
               {currentThreadPosts.map(post => (
-                <div key={post.id} style={{ background: '#1a241e', padding: '16px', borderRadius: '12px', border: '1px solid #2a3a30' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
-                    <strong style={{ color: '#4ade80' }}>{post.user_name}</strong>
-                    {post.user_role === 'admin' && (<span style={{ background: 'rgba(120, 30, 30, 0.4)', color: '#e57373', fontSize: '9px', padding: '2px 4px', borderRadius: '3px', fontWeight: '900' }}>MOD</span>)}
-                    <span style={{ color: '#7a8d7e', fontSize: '11px', marginLeft: 'auto' }}>{new Date(post.created_at).toLocaleString('ru-RU')}</span>
+                <div key={post.id} style={{ background: '#1a241e', padding: '20px', borderRadius: '16px', border: '1px solid #2a3a30' }}>
+                  
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
+                    {/* Аватарка автора */}
+                    <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: '#34d399', color: '#101713', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', overflow: 'hidden', flexShrink: 0 }}>
+                      {post.user_avatar ? (
+                        <img src={post.user_avatar} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                      ) : (
+                        post.user_name.charAt(0).toUpperCase()
+                      )}
+                    </div>
+                    
+                    <div style={{ display: 'flex', flexDirection: 'column' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <strong style={{ color: '#fff', fontSize: '15px' }}>{post.user_name}</strong>
+                        {post.user_role === 'admin' && (
+                          <span style={{ background: 'rgba(120, 30, 30, 0.4)', color: '#e57373', fontSize: '9px', padding: '2px 6px', borderRadius: '4px', fontWeight: '900' }}>MOD</span>
+                        )}
+                      </div>
+                      <span style={{ color: '#7a8d7e', fontSize: '12px' }}>
+                        {new Date(post.created_at).toLocaleString('ru-RU')}
+                      </span>
+                    </div>
+
                     {currentUser && currentUser.role === 'admin' && (
-                      <button onClick={() => handleDeletePost(post.id)} style={{ background: 'transparent', border: 'none', color: '#d64c3e', cursor: 'pointer', fontSize: '12px' }}>🗑</button>
+                      <button 
+                        onClick={() => handleDeletePost(post.id)} 
+                        style={{ background: 'transparent', border: 'none', color: '#d64c3e', cursor: 'pointer', marginLeft: 'auto', fontSize: '14px' }}
+                        title="Удалить сообщение"
+                      >
+                        🗑
+                      </button>
                     )}
                   </div>
-                  <p style={{ color: '#d1dfd4', margin: 0, whiteSpace: 'pre-wrap' }}>{post.text}</p>
+                  
+                  <p style={{ color: '#d1dfd4', margin: 0, whiteSpace: 'pre-wrap', lineHeight: '1.6', fontSize: '15px' }}>
+                    {post.text}
+                  </p>
                 </div>
               ))}
             </div>
-            {currentUser ? (
-              <form onSubmit={handleCreatePost} style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                <textarea value={newPostText} onChange={(e) => setNewPostText(e.target.value)} placeholder="Написать ответ..." style={{ width: '100%', minHeight: '80px', padding: '10px', borderRadius: '8px', border: '1px solid #34443a', background: '#101713', color: '#fff', resize: 'vertical' }} />
-                <button type="submit" style={{ alignSelf: 'flex-end', padding: '10px 24px', background: '#34d399', color: '#101713', border: 'none', borderRadius: '8px', fontWeight: '700', cursor: 'pointer' }}>Отправить</button>
-              </form>
-            ) : (<p style={{ color: '#a1b09a' }}>Войдите, чтобы ответить в теме.</p>)}
-          </div>
-        </div>
-      )}
 
+            {/* Форма ответа */}
+            {currentUser ? (
+              <div style={{ background: '#1a241e', padding: '20px', borderRadius: '16px', border: '1px solid #2a3a30' }}>
+                <h3 style={{ color: '#fff', margin: '0 0 15px 0', fontSize: '18px' }}>Ответить в теме</h3>
+                <form onSubmit={handleCreatePost} style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
+                  <textarea 
+                    value={newPostText} 
+                    onChange={(e) => setNewPostText(e.target.value)} 
+                    placeholder="Написать ответ..." 
+                    style={{ width: '100%', minHeight: '100px', padding: '12px', borderRadius: '8px', border: '1px solid #34443a', background: '#101713', color: '#fff', resize: 'vertical', fontFamily: 'inherit', fontSize: '14px' }} 
+                  />
+                  <button 
+                    type="submit" 
+                    style={{ alignSelf: 'flex-end', padding: '12px 28px', background: '#34d399', color: '#101713', border: 'none', borderRadius: '8px', fontWeight: '700', cursor: 'pointer', fontSize: '15px' }}
+                  >
+                    Отправить
+                  </button>
+                </form>
+              </div>
+            ) : (
+              <div style={{ background: '#1a241e', padding: '20px', borderRadius: '16px', border: '1px solid #2a3a30', textAlign: 'center' }}>
+                <p style={{ color: '#a1b09a', margin: 0 }}>
+                  <span style={{ color: '#4ade80', cursor: 'pointer', fontWeight: 'bold' }} onClick={() => setAuthModalOpen(true)}>Войдите</span>, чтобы ответить в теме.
+                </p>
+              </div>
+            )}
+          </section>
+        </main>
+      )}
       {/* ===== ГЛАВНЫЙ ЭКРАН (КАРТА) ===== */}
       <main className="versta-app dark-theme" style={{ display: 'flex' }}>
         <header className="topbar">
+          <Garland />                     {/* ← гирлянда */}
+  <div className="topbar-inner"></div>
           <div className="topbar-inner">
             <div className="brand">
               <img className="brand-logo" src="VERSTA-Photoroom.png" alt="Логотип Верста" />
@@ -1086,9 +1168,9 @@ export default function App() {
               </div>
             </div>
             <div className="topbar-actions" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-              <button className="top-top-button" onClick={() => setForumOpen(true)}>💬 Форум</button>
-              <button className="top-top-button" onClick={() => setSurvivalOpen(true)}>🏕 Выживание</button>
-              <button className="top-top-button" onClick={() => setTopOpen(true)}>★ TOP-10</button>
+              <button className="top-top-button" onClick={() => setForumOpen(true)}>Форум</button>
+              <button className="top-top-button" onClick={() => setSurvivalOpen(true)}>Выживание</button>
+              <button className="top-top-button" onClick={() => setTopOpen(true)}>TOP-10</button>
               {currentUser ? (
                 <div onClick={() => setProfileOpen(true)} style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', padding: '6px 12px', borderRadius: '30px', background: '#1a241e', border: '1px solid #2a3a30' }}>
                   <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: '#34d399', color: '#101713', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '900', fontSize: '16px', overflow: 'hidden' }}>
