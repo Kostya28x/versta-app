@@ -1179,8 +1179,19 @@ export default function App() {
       {/* ===== ГЛАВНЫЙ ЭКРАН (КАРТА) ===== */}
       <main className="versta-app dark-theme" style={{ display: 'flex' }}>
         <header className="topbar">
-          <Garland />                     {/* ← гирлянда */}
- 
+          <Garland />    
+                           {/* ← гирлянда */}
+  <div className="topbar-inner" style={{ 
+    display: 'flex', 
+    alignItems: 'center', 
+    justifyContent: 'space-between', 
+    width: '100%', 
+    padding: '0 24px', 
+    height: '100%',
+    position: 'relative', // <-- ДОБАВИТЬ
+    zIndex: 2              // <-- ДОБАВИТЬ (кнопки поверх гирлянды)
+  }}>
+    
           <div className="topbar-inner" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', padding: '0 24px', height: '100%' }}>
             <div className="brand">
               <img className="brand-logo" src="VERSTA-Photoroom.png" alt="Логотип Верста" />
@@ -1203,8 +1214,10 @@ export default function App() {
               ) : (
                 <button onClick={() => { setAuthMode('login'); setAuthModalOpen(true); }} style={{ background: '#34d399', color: '#101713', border: 'none', padding: '10px 24px', borderRadius: '10px', fontWeight: '700', fontSize: '15px', cursor: 'pointer' }}>Войти</button>
               )}
+              
             </div>
           </div>
+            </div>
         </header>
 
         <section className="map-section">

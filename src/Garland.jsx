@@ -14,10 +14,11 @@ export default function Garland({ count = 24 }) {
 
       // Y: провисание провода по синусоиде (имитация дуги)
       // Верхняя точка по краям, ниже — в середине
-      const t = i / (count - 1)            // 0..1
-      const sag = Math.sin(t * Math.PI)    // 0..1..0 (пик в середине)
-      const y = 6 + sag * 34               // 6px по краям → 40px в центре
-
+    // Внутри useMemo в Garland.jsx
+const t = i / (count - 1)
+const sag = Math.sin(t * Math.PI)
+// Было: const y = 6 + sag * 34
+const y = 4 + sag * 16   // Теперь провисает максимум на 16px, а не на 34px
       return {
         id: i,
         x,
