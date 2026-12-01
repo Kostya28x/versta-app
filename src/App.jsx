@@ -885,8 +885,34 @@ export default function App() {
   }
 
   // --- РЕНДЕР ---
-  return (
+    return (
     <>
+      {/* --- НОВОГОДНИЕ УКРАШЕНИЯ --- */}
+      {newYearMode && (
+        <>
+          <div className="garland">
+            {Array.from({ length: 30 }).map((_, i) => (
+              <div key={i} className="garland-bulb" style={{ animationDelay: `${i * 0.1}s` }} />
+            ))}
+          </div>
+          <div className="snowflakes">
+            {Array.from({ length: 20 }).map((_, i) => (
+              <div key={i} className="snowflake" style={{ 
+                left: `${Math.random() * 100}%`, 
+                animationDelay: `${Math.random() * 5}s`,
+                animationDuration: `${5 + Math.random() * 5}s`
+              }}>❄</div>
+            ))}
+          </div>
+        </>
+      )}
+
+      {/* Дальше идет твой код (topOpen, survivalOpen, forumOpen и <main>) */}
+
+
+
+
+    
       {/* ===== СТРАНИЦА TOP-10 ===== */}
       {topOpen && (
         <main className="top-page">
@@ -1159,7 +1185,7 @@ export default function App() {
         <header className="topbar">
           <Garland />                     {/* ← гирлянда */}
   <div className="topbar-inner"></div>
-          <div className="topbar-inner">
+          <div className="topbar-inner" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', padding: '0 24px', height: '100%' }}>
             <div className="brand">
               <img className="brand-logo" src="VERSTA-Photoroom.png" alt="Логотип Верста" />
               <div className="brand-text">

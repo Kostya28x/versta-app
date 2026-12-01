@@ -33,12 +33,11 @@ button, input, select { font: inherit; cursor: pointer; }
 .topbar-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: space-between; /* <-- Должно быть space-between */
   width: 100%;
-  padding: 0 24px; /* Отступы от самого края экрана */
+  padding: 0 24px;
   height: 100%;
 }
-
 .brand {
   display: flex;
   align-items: center;
@@ -525,6 +524,44 @@ img.brand-logo {
   text-decoration: underline;
 }
 
+
+/* Гирлянда */
+.garland {
+  position: fixed;
+  top: -5px; /* Поднимаем гирлянду выше шапки */
+  left: 0;
+  width: 100%;
+  height: 25px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  z-index: 99999; /* Гирлянда поверх всего */
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.garland-bulb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-top: 2px;
+  animation: blink 1s infinite alternate; /* Ускорили мигание для яркости */
+}
+
+@keyframes blink {
+  0% { 
+    background: #ff3333; 
+    box-shadow: 0 0 15px #ff3333, 0 0 30px #ff3333, 0 0 45px #ff3333; /* Яркое свечение */
+  }
+  50% { 
+    background: #ffd700; 
+    box-shadow: 0 0 15px #ffd700, 0 0 30px #ffd700, 0 0 45px #ffd700; 
+  }
+  100% { 
+    background: #33ff33; 
+    box-shadow: 0 0 15px #33ff33, 0 0 30px #33ff33, 0 0 45px #33ff33; 
+  }
+}
 
 
 
